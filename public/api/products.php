@@ -81,7 +81,7 @@ function validate_product($body): array
     if (!isset($body['price']) || is_bool($body['price']) || !is_numeric($body['price'])) {
         $errors['price'] = 'price must be a number';
     } else if ((float) $body['price'] < 0) {
-        $errors['price'] = 'price must be 0 or more';
+        $errors['price'] = 'price cannot be negative';
     } else {
         $data['price'] = (float) $body['price'];
     }
