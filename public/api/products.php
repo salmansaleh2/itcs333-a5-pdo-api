@@ -66,7 +66,7 @@ function validate_product($body): array
 
     // name: required, 1-100 chars
     if (!isset($body['name']) || !is_string($body['name'])) {
-        $errors['name'] = 'name is required';
+        $errors['name'] = 'name is required and must be text';
     } else {
         $name = trim($body['name']);
         $len = mb_strlen($name);
